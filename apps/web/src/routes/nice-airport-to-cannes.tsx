@@ -1,3 +1,4 @@
+import destinationStyles from "@/destination.css?url";
 import { airportTransferQuestions, AirportTransferFaq } from "@/components/airport-transfer-faq";
 import { faqSchema, organizationSchema, serviceSchema } from "@/lib/business-schema";
 import {
@@ -27,6 +28,10 @@ const faq = {
     answer: "Yes. Include the pickup address in Cannes and your departure flight time in your enquiry so the return journey can be quoted separately.",
   }],
 };
+
+export const links = () => [
+  { rel: "stylesheet", href: destinationStyles },
+];
 
 export function meta(args: SeoArgs) {
   return seo(args, {

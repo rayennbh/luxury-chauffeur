@@ -1,3 +1,4 @@
+import destinationStyles from "@/destination.css?url";
 import { useLocation } from "react-router";
 import { airportTransferQuestions, AirportTransferFaq } from "@/components/airport-transfer-faq";
 import { faqSchema, organizationSchema, serviceSchema } from "@/lib/business-schema";
@@ -12,6 +13,10 @@ function getTransfer(pathname: string) {
   if (!transfer) throw new Response("Not found", { status: 404 });
   return transfer;
 }
+
+export const links = () => [
+  { rel: "stylesheet", href: destinationStyles },
+];
 
 export function meta(args: SeoArgs) {
   const transfer = getTransfer(args.location.pathname);

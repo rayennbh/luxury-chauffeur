@@ -1,3 +1,4 @@
+import destinationStyles from "@/destination.css?url";
 import { useLocation } from "react-router";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DEFAULT_MESSAGE } from "@/constants/site";
 import { whatsappUrl } from "@/lib/contact-links";
@@ -15,6 +16,10 @@ function getPage(pathname: string) {
   const path = pathname.replace(/\/$/, "") as keyof typeof pageCopy;
   return pageCopy[path];
 }
+
+export const links = () => [
+  { rel: "stylesheet", href: destinationStyles },
+];
 
 export function meta(args: SeoArgs) {
   const page = getPage(args.location.pathname);
