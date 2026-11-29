@@ -82,7 +82,7 @@ export const airportTransfers: AirportTransfer[] = [
     intro: "Arrange a private transfer from Geneva Airport to your hotel or chalet in Courchevel. Share your resort address and ski luggage when requesting a quote.",
     arrival: {
       heading: "Hotel and chalet drop-offs",
-      details: "Include the village and the full address. Ask your accommodation provider about the best meeting point if the chalet has restricted vehicle access.",
+      details: "Share the hotel or chalet name, the village (such as Courchevel 1850 or Moriond) and the full address. If vehicle access is restricted, confirm the drop-off point with your accommodation.",
     },
     luggage: "List your suitcases, ski bags and snowboards separately. Include any child seat requirements so the team can confirm capacity for the whole group.",
     questions: [
