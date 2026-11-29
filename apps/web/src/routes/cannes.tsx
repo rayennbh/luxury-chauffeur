@@ -1,3 +1,4 @@
+import destinationStyles from "@/destination.css?url";
 import { destinationPlacePhotos } from "@/data/destination-place-photos";
 import { useLocation } from "react-router";
 import { seo, type SeoArgs } from "@/lib/seo";
@@ -256,6 +257,10 @@ function photoCredit(credit: NonNullable<DestinationPhoto["credit"]>) {
     </>
   );
 }
+
+export const links = () => [
+  { rel: "stylesheet", href: destinationStyles },
+];
 
 export function meta(args: SeoArgs) {
   const page =

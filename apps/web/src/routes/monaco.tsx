@@ -1,1 +1,1 @@
-export { default, meta } from "./cannes";
+export { default, links, meta } from "./cannes";
