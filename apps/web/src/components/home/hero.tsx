@@ -46,6 +46,8 @@ function buildFleetMarkup() {
                     src="${escapeHtml(vehicle.image)}"
                     alt="${escapeHtml(vehicle.name)}"
                     loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
                     width="800"
                     height="520"
                   >
