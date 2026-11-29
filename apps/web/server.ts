@@ -142,7 +142,16 @@ const serveProduction = async () => {
 	);
 
 	app.use('/assets', express.static(path.join(clientDirectory, 'assets'), { immutable: true, maxAge: '1y' }));
-	app.use(express.static(clientDirectory, { maxAge: '1h' }));
+	app.use(express.static(clientDirectory, {
+		maxAge: '1h',
+		setHeaders(response, filePath) {
+			const relativePath = path.relative(clientDirectory, filePath);
+			if (relativePath === path.join('images', 'home', 'hero-mobile.webp') ||
+				relativePath === path.join('images', 'home', 'hero-desktop.webp')) {
+				response.setHeader('Cache-Control', 'public, max-age=604800');
+			}
+		},
+	}));
 	app.use(morgan('tiny'));
 	app.use(serverApp.app);
 
