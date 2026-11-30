@@ -1337,3 +1337,15 @@ input::placeholder, textarea::placeholder { color: #7c8789; }
     grid-column: auto;
   }
 }
+
+@media (max-width: 900px) {
+  .luxury-home .hero {
+    height: auto;
+    min-height: 390px;
+    padding-bottom: 40px;
+  }
+
+  .luxury-home .booking-zone {
+    margin-top: 0;
+  }
+}
