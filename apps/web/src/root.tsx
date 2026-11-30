@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   data,
   useLoaderData,
@@ -21,6 +22,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
 import { MessageCircle } from "lucide-react";
 import { whatsappUrl } from "@/lib/contact-links";
+import { trackLeadEvent } from "@/lib/lead-analytics";
 import { WHATSAPP_NUMBER, WHATSAPP_DEFAULT_MESSAGE } from "@/constants/site";
 
 export const links: Route.LinksFunction = () => [
@@ -87,6 +89,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   const isHome = useLocation().pathname === "/";
   const { languages } = useLoaderData<typeof loader>();
+
+  useEffect(() => {
+    const trackWhatsApp = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (link?.hostname === "wa.me") trackLeadEvent("whatsapp_click");
+    };
+
+    document.addEventListener("click", trackWhatsApp);
+    return () => document.removeEventListener("click", trackWhatsApp);
+  }, []);
 
   return (
     <SiteLanguageProvider settings={languages}>

@@ -12,6 +12,9 @@ type AirportTransfer = {
   intro: string;
   arrival: { heading: string; details: string };
   luggage: string;
+  meetingPointAnswer?: string;
+  arrivalGuide?: { href: string; label: string };
+  quoteDetails?: string;
   questions: TransferQuestion[];
 };
 
@@ -85,11 +88,13 @@ export const airportTransfers: AirportTransfer[] = [
       details: "Share the hotel or chalet name, the village (such as Courchevel 1850 or Moriond) and the full address. If vehicle access is restricted, confirm the drop-off point with your accommodation.",
     },
     luggage: "List your suitcases, ski bags and snowboards separately. Include any child seat requirements so the team can confirm capacity for the whole group.",
+    meetingPointAnswer: "Share your flight number and arrival time when you request a quote. If you plan to use the France Sector, let us know. Confirm the exact meeting point with your chauffeur before you travel.",
+    arrivalGuide: {
+      href: "https://www.gva.ch/fr/passagers/preparation-voyage/informations-generales/secteur-france",
+      label: "France Sector information from Genève Aéroport",
+    },
+    quoteDetails: "Include your flight number, the hotel or chalet address, and the number of passengers, suitcases and ski bags. If you need a return transfer, include your departure flight and pickup address.",
     questions: [
-      {
-        question: "Where do I meet my chauffeur at Geneva Airport?",
-        answer: "Send your flight number and arrival time, and tell us if you plan to exit through the France Sector. Confirm the arrivals exit and meeting point with your chauffeur before you travel.",
-      },
       {
         question: "Can snow affect the pickup or arrival time?",
         answer: "Mountain weather and road conditions can affect the journey. Share any check-in deadline and confirm the pickup arrangements and winter equipment with the team before travel.",

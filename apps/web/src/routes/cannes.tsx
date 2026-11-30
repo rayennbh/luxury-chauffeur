@@ -13,6 +13,7 @@ import { DestinationGallery } from "@/components/cannes/gallery";
 import { cannesPhotos } from "@/data/cannes";
 import { destinationPhotography, type DestinationPhoto } from "@/data/destination-photos";
 import { airportTransfers } from "@/data/airport-transfers";
+import { publicPagePath } from "@/data/public-pages";
 
 type Destination = {
   name: string;
@@ -24,6 +25,7 @@ type Destination = {
   routes: string[];
   note: string;
   quoteIntro?: string;
+  bookingDetails?: string;
 };
 
 const destinations: Record<string, Destination> = {
@@ -168,9 +170,11 @@ const destinations: Record<string, Destination> = {
     heroLead: "Private chauffeur in",
     title: "Private Chauffeur in Courchevel | Luxury Chauffeur",
     description:
-      "Request a private chauffeur in Courchevel for hotel and chalet pickups, local journeys, hourly hire or airport transfers. Share your plans for a quote.",
+      "Request a private driver in Courchevel for chalet pickups, hourly chauffeur hire and local journeys. Share your itinerary for a quote.",
     intro:
       "Arrange a private driver in Courchevel for a chalet pickup in Le Praz, dinner in Courchevel 1850 or an airport transfer to your hotel. For several stops around the resort, ask about hourly chauffeur hire.",
+    bookingDetails:
+      "For a quote, share your village, hotel or chalet name and pickup time. Include any stops, your preferred return time, and how many suitcases, skis or snowboards you’re bringing.",
 
     services: [
       [
@@ -240,12 +244,26 @@ const featuredTransferSlugs: Record<string, string> = {
   "/monaco": "nice-airport-to-monaco",
 };
 
-const cannesHero: DestinationPhoto = {
-  src: cannesPhotos[0].src,
-  width: 1600,
-  height: 900,
+const cannesHero: DestinationPhoto & { srcSet: string } = {
+  src: "/images/destinations/cannes-croisette-896.webp",
+  srcSet: "/images/destinations/cannes-croisette-560.webp 560w, /images/destinations/cannes-croisette-896.webp 896w",
+  width: 896,
+  height: 1216,
   alt: "Illustrative view of La Croisette in Cannes",
 };
+
+function getDestination(requestedPath: string) {
+  const path = publicPagePath(requestedPath);
+  if (!path || !destinations[path]) throw new Response("Not found", { status: 404 });
+
+  const photography = destinationPhotography[path];
+  return {
+    path,
+    page: destinations[path],
+    photography,
+    heroPhoto: photography?.photos[photography.heroIndex] ?? cannesHero,
+  };
+}
 
 function photoCredit(credit: NonNullable<DestinationPhoto["credit"]>) {
   return (
@@ -263,36 +281,29 @@ export const links = () => [
 ];
 
 export function meta(args: SeoArgs) {
-  const page =
-    destinations[args.location.pathname] ?? destinations["/cannes"];
-
-  const photography = destinationPhotography[args.location.pathname];
-  const hero = photography ? photography.photos[photography.heroIndex] : cannesHero;
+  const { path, page, heroPhoto } = getDestination(args.location.pathname);
 
   return seo(args, {
     title: page.title,
     description: page.description,
-    image: hero.src,
-    path: args.location.pathname,
+    image: heroPhoto.src,
+    path,
     jsonLd: [
       organizationSchema(args),
-      serviceSchema(args, `Private chauffeur in ${page.name}`, page.description, [page.name]),
+      serviceSchema(args, `Private chauffeur in ${page.name}`, page.description, [page.name], path),
     ],
   });
 }
 
 export default function DestinationPage() {
-  const { pathname } = useLocation();
-
-  const page =
-    destinations[pathname] ?? destinations["/cannes"];
+  const {
+    path: pathname, page, photography, heroPhoto,
+  } = getDestination(useLocation().pathname);
 
   const places = destinationPlaces[pathname];
   const featuredTransfer = airportTransfers.find(({ slug }) =>
     slug === featuredTransferSlugs[pathname],
   );
-  const photography = destinationPhotography[pathname];
-  const heroPhoto = photography ? photography.photos[photography.heroIndex] : cannesHero;
 
   const bookingHref =
     "/?destination=" + encodeURIComponent(page.name) + "#booking";
@@ -313,20 +324,20 @@ export default function DestinationPage() {
   return (
     <main id="main-content" className="destination-page">
       <section className="destination-hero">
-        {heroPhoto && (
-          <img
-            className="destination-hero-photo"
-            src={heroPhoto.src}
-            alt={heroPhoto.alt}
-            width={heroPhoto.width}
-            height={heroPhoto.height}
-            fetchPriority="high"
-            decoding="async"
-            onError={(event) => {
-              event.currentTarget.hidden = true;
-            }}
-          />
-        )}
+        <img
+          className="destination-hero-photo"
+          src={heroPhoto.src}
+          srcSet={pathname === "/cannes" ? cannesHero.srcSet : undefined}
+          sizes={pathname === "/cannes" ? "100vw" : undefined}
+          alt={heroPhoto.alt}
+          width={heroPhoto.width}
+          height={heroPhoto.height}
+          fetchPriority="high"
+          decoding="async"
+          onError={(event) => {
+            event.currentTarget.hidden = true;
+          }}
+        />
 
         <div className="destination-container">
           <p className="destination-eyebrow">
@@ -356,6 +367,8 @@ export default function DestinationPage() {
               </a>
             </p>
           )}
+
+          {page.bookingDetails && <p>{page.bookingDetails}</p>}
 
           <div className="destination-actions">
             <a

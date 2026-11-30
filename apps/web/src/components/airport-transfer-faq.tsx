@@ -4,9 +4,10 @@ type AirportTransferFaqProps = {
   airportName: string;
   destination: string;
   additionalQuestions: TransferQuestion[];
+  meetingPointAnswer?: string;
 };
 
-export function airportTransferQuestions({ airportName, destination, additionalQuestions }: AirportTransferFaqProps) {
+export function airportTransferQuestions({ airportName, destination, additionalQuestions, meetingPointAnswer }: AirportTransferFaqProps) {
   return [
     {
       question: `How much does a private transfer from ${airportName} to ${destination} cost?`,
@@ -14,7 +15,7 @@ export function airportTransferQuestions({ airportName, destination, additionalQ
     },
     {
       question: `Where will I meet my chauffeur at ${airportName}?`,
-      answer: "Share your flight number and arrival time when you request a transfer. Your chauffeur will agree on a meeting point with you based on your arrival details.",
+      answer: meetingPointAnswer ?? "Share your flight number and arrival time when you request a transfer. Your chauffeur will agree on a meeting point with you based on your arrival details.",
     },
     {
       question: "What if my flight is delayed?",
