@@ -27,3 +27,10 @@ export const publicPages = [
   ...transferPages,
   ...businessPages,
 ];
+
+const publicPagePaths = new Set(publicPages.map(({ path }) => path));
+
+export function publicPagePath(pathname: string): string | undefined {
+  const normalized = pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  return publicPagePaths.has(normalized) ? normalized : undefined;
+}

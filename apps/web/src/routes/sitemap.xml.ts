@@ -5,19 +5,19 @@ import { publicPages } from "@/data/public-pages";
 // Each listed page gained new or materially updated content or structured data
 // in this release. Update the corresponding date when a page changes again.
 const lastModified: Record<string, string> = {
-  "/": "2026-11-26",
-  "/about": "2026-11-23",
+  "/": "2026-12-01",
+  "/about": "2026-12-01",
   "/contact": "2026-11-23",
-  "/terms": "2026-11-23",
+  "/terms": "2026-12-01",
   "/nice": "2026-11-24",
-  "/cannes": "2026-11-27",
+  "/cannes": "2026-12-01",
   "/monaco": "2026-11-27",
   "/saint-tropez": "2026-11-23",
-  "/courchevel": "2026-11-24",
+  "/courchevel": "2026-12-01",
   "/nice-airport-to-cannes": "2026-11-27",
   "/nice-airport-to-monaco": "2026-11-27",
   "/nice-airport-to-saint-tropez": "2026-11-23",
-  "/geneva-airport-to-courchevel": "2026-11-29",
+  "/geneva-airport-to-courchevel": "2026-12-01",
   "/lyon-airport-to-courchevel": "2026-11-27",
 };
 

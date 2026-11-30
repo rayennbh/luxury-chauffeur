@@ -31,6 +31,7 @@ export function meta(args: SeoArgs) {
         airportName: transfer.airportName,
         destination: transfer.destination,
         additionalQuestions: transfer.questions,
+        meetingPointAnswer: transfer.meetingPointAnswer,
       })),
     ],
   });
@@ -53,6 +54,7 @@ export default function AirportTransferPage() {
         <div className="destination-container">
           <h1>{transfer.title}</h1>
           <p>{transfer.intro}</p>
+          {transfer.quoteDetails && <p>{transfer.quoteDetails}</p>}
           <div className="destination-actions">
             <a className="destination-button" href={bookingHref}>Request a Transfer Quote ↗</a>
             <a className="destination-outline" href={whatsappHref} target="_blank" rel="noopener noreferrer">
@@ -67,7 +69,12 @@ export default function AirportTransferPage() {
         <div className="destination-grid-cards">
           <article>
             <h3>Airport pickup</h3>
-            <p>Send your flight number and arrival time. Confirm your meeting point and the arrangements for flight delays before travelling.</p>
+            <p>{transfer.meetingPointAnswer ?? "Send your flight number and arrival time. Confirm your meeting point and the arrangements for flight delays before travelling."}</p>
+            {transfer.arrivalGuide && (
+              <a className="destination-text-link" href={transfer.arrivalGuide.href}>
+                {transfer.arrivalGuide.label} ↗
+              </a>
+            )}
           </article>
           <article>
             <h3>{transfer.arrival.heading}</h3>
@@ -85,6 +92,7 @@ export default function AirportTransferPage() {
         airportName={transfer.airportName}
         destination={transfer.destination}
         additionalQuestions={transfer.questions}
+        meetingPointAnswer={transfer.meetingPointAnswer}
       />
 
       <nav className="destination-links destination-container" aria-label="Related chauffeur services">

@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DEFAULT_MESSAGE } from "@/cons
 import { whatsappUrl } from "@/lib/contact-links";
 import { seo, type SeoArgs } from "@/lib/seo";
 import { organizationSchema } from "@/lib/business-schema";
-import { businessDescription, businessPages, destinationPages } from "@/data/public-pages";
+import { businessDescription, businessPages, destinationPages, publicPagePath } from "@/data/public-pages";
 
 const pageCopy = {
   "/about": { heading: businessPages[0].title, description: businessDescription },
@@ -13,8 +13,9 @@ const pageCopy = {
 };
 
 function getPage(pathname: string) {
-  const path = pathname.replace(/\/$/, "") as keyof typeof pageCopy;
-  return pageCopy[path];
+  const path = publicPagePath(pathname);
+  if (!path || !Object.hasOwn(pageCopy, path)) throw new Response("Not found", { status: 404 });
+  return { path, page: pageCopy[path as keyof typeof pageCopy] };
 }
 
 export const links = () => [
@@ -22,10 +23,11 @@ export const links = () => [
 ];
 
 export function meta(args: SeoArgs) {
-  const page = getPage(args.location.pathname);
+  const { path, page } = getPage(args.location.pathname);
   return seo(args, {
     title: page.heading,
     description: page.description,
+    path,
     jsonLd: organizationSchema(args),
   });
 }
@@ -36,7 +38,10 @@ function About() {
       <h2>Where we drive</h2>
       <p>Plan a private airport transfer, a point-to-point journey or an hourly chauffeur service.</p>
       <ul>{destinationPages.map(page => <li key={page.path}><a className="destination-text-link" href={page.path}>{page.title}</a></li>)}</ul>
-      <p>Share your travel date, itinerary, passenger count and luggage when you request a quote.</p>
+      <h2>How quotes work</h2>
+      <p>Share your travel date, pickup and drop-off points, passenger count and luggage. For hourly service, include the stops you want to make.</p>
+      <p>We confirm availability, the vehicle, pickup details and the final fare separately. You can send your itinerary through the quote form or contact us on WhatsApp.</p>
+      <p><a className="destination-text-link" href="/terms">Read the booking terms</a></p>
     </>
   );
 }
@@ -56,7 +61,7 @@ function Terms() {
     <>
       <h2>Quote and booking confirmation</h2>
       <p>Submitting a request does not confirm a booking. The team confirms availability, the final fare, vehicle and pickup details separately. Ask the team to confirm any waiting, changes or cancellation arrangements before accepting your quote.</p>
-      <p>Vehicle illustrations are indicative. Tell us about large bags, child seats or any accessibility needs so we can discuss a suitable vehicle.</p>
+      <p>Vehicle photos are indicative. Tell us about large bags, child seats or any accessibility needs so we can discuss a suitable vehicle.</p>
       <h2 id="privacy">Privacy notice for quote enquiries</h2>
       <p>Your submitted itinerary, contact details and special requests are sent through FormSubmit to deliver the enquiry by email. The website does not store those requests in its application database. The team uses your details to respond and arrange your journey.</p>
       <p>The booking form can suggest addresses using Photon, an OpenStreetMap-based geocoding service. Search terms entered in those address fields are sent to that service to return suggestions. The browser also saves your language and cookie preferences.</p>
@@ -67,7 +72,7 @@ function Terms() {
 
 export default function BusinessInfo() {
   const { pathname } = useLocation();
-  const page = getPage(pathname);
+  const { page } = getPage(pathname);
   return (
     <main id="main-content" className="destination-page">
       <section className="destination-hero">

@@ -11,6 +11,7 @@ import { createRealtimeServer } from '@/lib/realtime.server';
 import { realtime as realtimeDefinition } from '@/realtime/handler.server';
 import { isWwwSiteHostname, PUBLIC_SITE_ORIGIN, siteOrigin } from '@/lib/site-origin.server';
 import { renderHomepageMarkdown } from '@/lib/site-markdown';
+import { publicPagePath } from '@/data/public-pages';
 
 export const app = express();
 
@@ -19,12 +20,14 @@ app.get('/__horizons/health', (_req, res) => {
 	res.status(200).json({ status: 'ok' });
 });
 app.use((req, res, next) => {
-	if ((req.method !== 'GET' && req.method !== 'HEAD') || !isWwwSiteHostname(req.hostname ?? '')) {
-		return next();
-	}
+	if (req.method !== 'GET' && req.method !== 'HEAD') return next();
 
 	const { pathname, search } = new URL(req.originalUrl, PUBLIC_SITE_ORIGIN);
-	res.redirect(301, PUBLIC_SITE_ORIGIN + pathname + search);
+	const canonicalPath = publicPagePath(pathname) ?? pathname;
+	const redirectHost = isWwwSiteHostname(req.hostname ?? '');
+	if (!redirectHost && canonicalPath === pathname) return next();
+
+	res.redirect(301, (redirectHost ? PUBLIC_SITE_ORIGIN : '') + canonicalPath + search);
 });
 app.get('/', (req, res, next) => {
 	res.vary('Accept');
