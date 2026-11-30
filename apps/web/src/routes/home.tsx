@@ -4,6 +4,7 @@ import { organizationId, organizationSchema, serviceSchema } from "@/lib/busines
 import { businessDescription, businessName, serviceAreas } from "@/data/public-pages";
 
 import { Hero } from "@/components/home/hero";
+import headlineFont from "@/assets/fonts/playfair-display-latin-normal.woff2?url";
 
 
 export const links: Route.LinksFunction = () => [
@@ -20,6 +21,13 @@ export const links: Route.LinksFunction = () => [
     href: "/images/home/hero-desktop.webp",
     media: "(width >= 768px)",
     fetchPriority: "high",
+  },
+  {
+    rel: "preload",
+    as: "font",
+    type: "font/woff2",
+    href: headlineFont,
+    crossOrigin: "anonymous",
   },
 ];
 
