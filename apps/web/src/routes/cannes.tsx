@@ -521,6 +521,8 @@ export default function DestinationPage() {
 
           {pathname === "/courchevel" && (
             <div>
+              <h3>Planning a day with a private driver in Courchevel</h3>
+              <p>If your group splits up for the day, list each pickup village, the number of passengers at each stop and the time everyone needs to be back at the chalet. Ask your private driver which stops can fit into one itinerary.</p>
               <h3>Can I book a return ride after dinner in Courchevel?</h3>
               <p>Yes. Include the restaurant, your preferred pickup time and the hotel or chalet you are returning to. If you are unsure when dinner will finish, ask about waiting time when you request your quote.</p>
             </div>
