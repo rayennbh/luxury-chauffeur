@@ -96,6 +96,10 @@ export const airportTransfers: AirportTransfer[] = [
     quoteDetails: "Include your flight number, the hotel or chalet address, and the number of passengers, suitcases and ski bags. If you need a return transfer, include your departure flight and pickup address.",
     questions: [
       {
+        question: "How should I plan my chalet check-in after landing in Geneva?",
+        answer: "Allow time after landing to collect bags and skis and meet your driver. For a driving-time estimate, give your chauffeur the travel date, expected pickup time and chalet address, including the village. If someone is meeting you with the keys, ask for a check-in window and agree how to update them once you leave the airport.",
+      },
+      {
         question: "Can snow affect the pickup or arrival time?",
         answer: "Mountain weather and road conditions can affect the journey. Share any check-in deadline and confirm the pickup arrangements and winter equipment with the team before travel.",
       },
