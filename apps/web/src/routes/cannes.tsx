@@ -510,11 +510,21 @@ export default function DestinationPage() {
           <h2>Popular journeys and travel details</h2>
 
           <ul className="destination-routes">
-            {page.routes.map((name) => (
-              <li key={name}>
-                {page.name} ↔ {name}
-              </li>
-            ))}
+            {page.routes.map((name) => {
+              const transfer = pathname === "/courchevel" && airportTransfers.find(
+                (route) => route.destinationPath === pathname && route.airportName === name,
+              );
+
+              return (
+                <li key={name}>
+                  {transfer ? (
+                    <a href={`/${transfer.slug}`}>{transfer.title}</a>
+                  ) : (
+                    <>{page.name} ↔ {name}</>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <p>{page.note}</p>
