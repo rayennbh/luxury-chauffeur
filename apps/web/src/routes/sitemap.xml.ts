@@ -14,7 +14,7 @@ const lastModified: Record<string, string> = {
   "/monaco": "2026-11-27",
   "/saint-tropez": "2026-11-23",
   "/courchevel": "2026-12-01",
-  "/nice-airport-to-cannes": "2026-11-27",
+  "/nice-airport-to-cannes": "2026-12-01",
   "/nice-airport-to-monaco": "2026-11-27",
   "/nice-airport-to-saint-tropez": "2026-11-23",
   "/geneva-airport-to-courchevel": "2026-12-01",

@@ -24,6 +24,9 @@ const faq = {
   airportName: "Nice Airport",
   destination: "Cannes",
   additionalQuestions: [{
+    question: "How much time should I allow between landing in Nice and an event in Cannes?",
+    answer: "Allow time for passport control if applicable, baggage collection and the drive into Cannes. Send your flight number, venue entrance and event start time so your chauffeur can discuss the timing before you book.",
+  }, {
     question: "Can I request a return transfer to Nice Airport?",
     answer: "Yes. Include the pickup address in Cannes and your departure flight time in your enquiry so the return journey can be quoted separately.",
   }],
