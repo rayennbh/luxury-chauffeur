@@ -37,6 +37,9 @@ const destinations: Record<string, Destination> = {
     intro:
       "Book a private chauffeur in Cannes for hotel pickups on La Croisette, events at the Palais des Festivals or hourly hire for several stops. Arriving at Nice Airport? Share your flight details and your drop-off address in Cannes.",
 
+    bookingDetails:
+      "For a congress in Cannes, use the entrance named on your invitation when arranging a drop-off. If colleagues leave at different times, ask your chauffeur to quote the return trips separately.",
+
     services: [
       [
         "Nice Airport to Cannes",
@@ -70,6 +73,9 @@ const destinations: Record<string, Destination> = {
       "Request a private chauffeur in Monaco or Monte-Carlo for a one-way transfer, hourly hire or an event. Share your itinerary for a personalised quote.",
     intro:
       "Arrange a private chauffeur in Monaco and Monte-Carlo for a hotel or marina pickup, a direct transfer or an event. Share your stops and preferred timings for hourly or full-day chauffeur hire.",
+
+    bookingDetails:
+      "For an hourly chauffeur in Monaco, send the pickup hotel, the time of your first meeting and the address of your final stop. If you plan to finish at Port Hercule, confirm the meeting point with your yacht contact.",
 
     services: [
       [
@@ -105,6 +111,9 @@ const destinations: Record<string, Destination> = {
     intro:
       "Arriving at Nice Côte d’Azur Airport? Request a luxury airport transfer to your hotel in Nice or onward to Cannes, Monaco or Saint-Tropez. Include your flight number, passenger count and luggage details.",
 
+    bookingDetails:
+      "If your group lands on different flights in Nice, send both flight numbers and the number of passengers on each. Agree with your driver whether to meet together or arrange separate pickups.",
+
     services: [
       [
         "Nice Airport transfers",
@@ -138,6 +147,9 @@ const destinations: Record<string, Destination> = {
       "Request private chauffeur transport to Saint-Tropez, Ramatuelle and Pampelonne. Arrange airport transfers, return journeys and hourly chauffeur hire.",
     intro:
       "Plan your arrival in Saint-Tropez and private journeys to villas, hotels, restaurants and the surrounding coast.",
+
+    bookingDetails:
+      "For dinner after a day at Pampelonne, include the beach entrance, your restaurant reservation time and the address where you want to end the evening.",
 
     services: [
       [
