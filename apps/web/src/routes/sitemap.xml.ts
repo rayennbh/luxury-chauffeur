@@ -9,16 +9,16 @@ const lastModified: Record<string, string> = {
   "/about": "2026-12-01",
   "/contact": "2026-11-23",
   "/terms": "2026-12-01",
-  "/nice": "2026-11-24",
-  "/cannes": "2026-12-01",
-  "/monaco": "2026-11-27",
-  "/saint-tropez": "2026-11-23",
+  "/nice": "2026-12-02",
+  "/cannes": "2026-12-02",
+  "/monaco": "2026-12-02",
+  "/saint-tropez": "2026-12-02",
   "/courchevel": "2026-12-01",
   "/nice-airport-to-cannes": "2026-12-01",
-  "/nice-airport-to-monaco": "2026-11-27",
-  "/nice-airport-to-saint-tropez": "2026-11-23",
+  "/nice-airport-to-monaco": "2026-12-02",
+  "/nice-airport-to-saint-tropez": "2026-12-02",
   "/geneva-airport-to-courchevel": "2026-12-01",
-  "/lyon-airport-to-courchevel": "2026-11-27",
+  "/lyon-airport-to-courchevel": "2026-12-02",
 };
 
 function escapeXml(value: string) {

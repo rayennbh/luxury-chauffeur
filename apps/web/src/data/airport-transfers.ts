@@ -38,6 +38,7 @@ export const airportTransfers: AirportTransfer[] = [
       details: "For hotel drop-offs in Monte-Carlo, share the hotel name and the entrance your chauffeur should use. For Port Hercule, send the yacht name and berth number if known, and confirm the vehicle meeting point with your yacht contact.",
     },
     luggage: "Share your passenger and luggage counts. Mention extra bags or a child seat request so the team can confirm a suitable vehicle.",
+    quoteDetails: "For a transfer from Nice Airport to a yacht in Monaco, share your flight number and the name of the port. Before leaving the terminal, confirm the meeting point on the quay with your onboard contact.",
     questions: [
       {
         question: "How do I arrange a transfer during a Monaco event?",
@@ -63,6 +64,7 @@ export const airportTransfers: AirportTransfer[] = [
       details: "For a villa, share the street address and any useful entrance or gate instructions. For Pampelonne, include the beach venue name and its entrance if you know it.",
     },
     luggage: "List suitcases, strollers and any other large items alongside your passenger count so the team can check vehicle capacity.",
+    quoteDetails: "If you arrive at Nice Airport before your villa in Saint-Tropez is ready, check when the host can receive your bags. Give your chauffeur that time and the agreed entrance when arranging pickup.",
     questions: [
       {
         question: "What if I have a restaurant reservation after landing?",
@@ -123,6 +125,7 @@ export const airportTransfers: AirportTransfer[] = [
       details: "Include the village and the full address. Ask your accommodation provider about the best meeting point if the chalet has restricted vehicle access.",
     },
     luggage: "List your suitcases, ski bags and snowboards separately. Include any child seat requirements so the team can confirm capacity for the whole group.",
+    quoteDetails: "When booking a transfer from Lyon Airport, tell your driver if you are collecting skis as well as suitcases. Agree where to meet after baggage collection and give the village name as well as the chalet address.",
     questions: [
       {
         question: "Can I request a return transfer to Lyon Airport?",
