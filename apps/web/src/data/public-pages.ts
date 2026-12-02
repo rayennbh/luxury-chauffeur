@@ -12,6 +12,7 @@ export const businessPages = [
 ];
 
 export const destinationPages = serviceAreas.map(name => ({
+  name,
   path: `/${name.toLowerCase()}`,
   title: `Private chauffeur in ${name}`,
 }));

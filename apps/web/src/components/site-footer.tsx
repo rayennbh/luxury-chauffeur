@@ -1,4 +1,5 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { destinationPages } from "@/data/public-pages";
 import { LuxrideBrand } from "@/components/site-header";
 import { openCookiePreferences } from "@/lib/cookie-consent";
 import { whatsappUrl } from "@/lib/contact-links";
@@ -27,13 +28,20 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
+      <nav className="footer-destinations" aria-label="Chauffeur destinations">
+        {destinationPages.map(({ path, name }) => (
+          <a key={path} href={path}>{name}</a>
+        ))}
+      </nav>
       <div className="footer-bottom">
         <span>© 2026 Luxury Chauffeur · FRENCH RIVIERA</span>
         <nav aria-label="Footer links">
           <a href="/#services">Services</a>
           <a href="/#reservations">Appointment</a>
-<a href="/#vehicules">Fleet</a>
-          <a href="/#contact">Contact</a>
+          <a href="/#vehicules">Fleet</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/terms">Terms &amp; Privacy</a>
           <button onClick={openCookiePreferences}>Cookie preferences</button>
         </nav>
       </div>
