@@ -1,5 +1,5 @@
 import { Expand, X, ArrowLeft, ArrowRight } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useCarousel } from "@/hooks/use-carousel";
 
 type GalleryPhoto = {
@@ -21,6 +21,7 @@ type GalleryProps = {
 
 export function DestinationGallery({ name, description, photos, note }: GalleryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const carousel = useCarousel({ count: photos.length });
   const current = photos[carousel.index];
 
@@ -41,6 +42,7 @@ export function DestinationGallery({ name, description, photos, note }: GalleryP
               onClick={() => {
                 carousel.goTo(index);
                 dialog.current?.showModal();
+                setIsOpen(true);
               }}
               className="gallery-photo"
               aria-label={`Enlarge: ${photo.title}`}
@@ -73,6 +75,7 @@ export function DestinationGallery({ name, description, photos, note }: GalleryP
       <dialog
         ref={dialog}
         className="gallery-dialog"
+        onClose={() => setIsOpen(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
@@ -85,12 +88,14 @@ export function DestinationGallery({ name, description, photos, note }: GalleryP
           >
             <X />
           </button>
-          <img
-            src={current.src}
-            width={current.width}
-            height={current.height}
-            alt={current.caption}
-          />
+          {isOpen && (
+            <img
+              src={current.src}
+              width={current.width}
+              height={current.height}
+              alt={current.caption}
+            />
+          )}
           {photos.length > 1 && (
             <div className="lightbox-controls">
               <button

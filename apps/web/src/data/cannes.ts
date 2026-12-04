@@ -4,25 +4,28 @@ export const cannesHero = heroImage;
 
 export const cannesPhotos = [
   {
-    src: 'https://images.hostinger.com/57f3e56c-0f9b-4362-8b29-5f8e8ad7d73c/998a4de4-a59f-4489-8a1a-f966003f4874.png',
+    src: "/images/destinations/cannes-croisette-896.webp",
+    srcSet: "/images/destinations/cannes-croisette-560.webp 560w, /images/destinations/cannes-croisette-896.webp 896w",
     title: "La Croisette",
     caption: "The waterfront promenade and its grand hotels.",
     width: 896,
-    height: 1152,
+    height: 1216,
   },
   {
-    src: 'https://images.hostinger.com/57f3e56c-0f9b-4362-8b29-5f8e8ad7d73c/9139bacd-db45-4fbf-969f-1d092e904552.png',
+    src: "/images/destinations/cannes-palais-896.webp",
+    srcSet: "/images/destinations/cannes-palais-560.webp 560w, /images/destinations/cannes-palais-896.webp 896w",
     title: "The Palais des Festivals",
     caption: "The setting for major film and business events.",
     width: 896,
-    height: 1152,
+    height: 1216,
   },
   {
-    src: 'https://images.hostinger.com/57f3e56c-0f9b-4362-8b29-5f8e8ad7d73c/7d3e424f-4fcb-47c8-b069-0f1073c68498.png',
+    src: "/images/destinations/cannes-suquet-896.webp",
+    srcSet: "/images/destinations/cannes-suquet-560.webp 560w, /images/destinations/cannes-suquet-896.webp 896w",
     title: "Le Suquet",
     caption: "Historic Cannes overlooking the bay.",
     width: 896,
-    height: 1152,
+    height: 1216,
   },
 ];
 

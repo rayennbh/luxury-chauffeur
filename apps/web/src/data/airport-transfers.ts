@@ -79,7 +79,7 @@ export const airportTransfers: AirportTransfer[] = [
   {
     slug: "geneva-airport-to-courchevel",
     title: "Geneva Airport to Courchevel Private Transfer",
-    description: "Request a private chauffeur from Geneva Airport to your Courchevel hotel or chalet. Include your flight, luggage and ski equipment for a quote.",
+    description: "Request a private transfer from Geneva Airport to your Courchevel hotel or chalet. Share your flight, village and ski luggage details for a quote.",
     pickup: "Geneva Airport (GVA)",
     airportName: "Geneva Airport",
     destination: "Courchevel",
@@ -90,16 +90,16 @@ export const airportTransfers: AirportTransfer[] = [
       details: "Share the hotel or chalet name, the village (such as Courchevel 1850 or Moriond) and the full address. If vehicle access is restricted, confirm the drop-off point with your accommodation.",
     },
     luggage: "List your suitcases, ski bags and snowboards separately. Include any child seat requirements so the team can confirm capacity for the whole group.",
-    meetingPointAnswer: "Share your flight number and arrival time when you request a quote. If you plan to use the France Sector, let us know. Confirm the exact meeting point with your chauffeur before you travel.",
+    meetingPointAnswer: "Share your flight number and arrival time when you request a quote. Tell us if you plan to meet in the France Sector. If you are unsure which sector to use, confirm the meeting point with your chauffeur before you travel.",
     arrivalGuide: {
       href: "https://www.gva.ch/fr/passagers/preparation-voyage/informations-generales/secteur-france",
       label: "France Sector information from Genève Aéroport",
     },
-    quoteDetails: "Include your flight number, the hotel or chalet address, and the number of passengers, suitcases and ski bags. If you need a return transfer, include your departure flight and pickup address.",
+    quoteDetails: "For a quote, send your flight number and arrival time, the chalet or hotel address and village, and separate counts for passengers, suitcases and ski bags. If you need a return to Geneva, include the pickup address and departure flight.",
     questions: [
       {
-        question: "How should I plan my chalet check-in after landing in Geneva?",
-        answer: "Allow time after landing to collect bags and skis and meet your driver. For a driving-time estimate, give your chauffeur the travel date, expected pickup time and chalet address, including the village. If someone is meeting you with the keys, ask for a check-in window and agree how to update them once you leave the airport.",
+        question: "What should I tell my chauffeur if my chalet has restricted vehicle access?",
+        answer: "Ask your host where vehicles can stop and send the chauffeur that address along with the chalet name and village. If someone is meeting you with the keys, share your check-in window and agree on how to update your host once you leave the airport.",
       },
       {
         question: "Can snow affect the pickup or arrival time?",
