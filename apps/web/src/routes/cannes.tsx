@@ -33,9 +33,9 @@ const destinations: Record<string, Destination> = {
     name: "Cannes",
     title: "Private Chauffeur in Cannes | Luxury Chauffeur",
     description:
-      "Request a private chauffeur in Cannes for Nice Airport transfers, hotel arrivals, hourly hire and event transport. Receive a personalised quotation.",
+      "Request a private chauffeur in Cannes for hourly hire, hotel pickups on La Croisette and transport to events at the Palais des Festivals.",
     intro:
-      "Book a private chauffeur in Cannes for hotel pickups on La Croisette, events at the Palais des Festivals or hourly hire for several stops. Arriving at Nice Airport? Share your flight details and your drop-off address in Cannes.",
+      "Request a private chauffeur in Cannes for hotel pickups on La Croisette, meetings at the Palais des Festivals or an evening with several stops. For hourly hire, send the addresses in order and the time you need to arrive at each stop.",
 
     bookingDetails:
       "For a congress in Cannes, use the entrance named on your invitation when arranging a drop-off. If colleagues leave at different times, ask your chauffeur to quote the return trips separately.",
@@ -51,7 +51,7 @@ const destinations: Record<string, Destination> = {
       ],
       [
         "Festival and business transport",
-        "Discuss transport for the Cannes Film Festival, Cannes Lions or a conference. Road restrictions and meeting points must be checked before your journey.",
+        "Planning screenings at the Cannes Film Festival, meetings during Cannes Lions or a reception after a congress? Share the entrance listed on your invitation and the time of your first appointment. If vehicle access changes, agree on a pickup point before the event.",
       ],
     ],
 
@@ -63,19 +63,19 @@ const destinations: Record<string, Destination> = {
     ],
 
     note:
-      "During major events, allow additional time and confirm pickup points in advance.",
+      "For a day of meetings, share which stops are fixed and where the schedule can move. If the evening ends at a different hotel, include both addresses when asking about waiting time or a separate return.",
   },
 
   "/monaco": {
     name: "Monaco & Monte-Carlo",
     title: "Private Chauffeur in Monaco & Monte-Carlo | Luxury Chauffeur",
     description:
-      "Request a private chauffeur in Monaco or Monte-Carlo for a one-way transfer, hourly hire or an event. Share your itinerary for a personalised quote.",
+      "Request a private chauffeur in Monaco and Monte-Carlo for hourly hire, hotel pickups, Port Hercule and event travel. Share your stops for a quote.",
     intro:
       "Arrange a private chauffeur in Monaco and Monte-Carlo for a hotel or marina pickup, a direct transfer or an event. Share your stops and preferred timings for hourly or full-day chauffeur hire.",
 
     bookingDetails:
-      "For an hourly chauffeur in Monaco, send the pickup hotel, the time of your first meeting and the address of your final stop. If you plan to finish at Port Hercule, confirm the meeting point with your yacht contact.",
+      "For hourly hire, send the pickup hotel, the addresses of your stops and the time you need to arrive at the last one. If the day ends at Port Hercule, use the meeting point agreed with your yacht contact.",
 
     services: [
       [
@@ -88,7 +88,7 @@ const destinations: Record<string, Destination> = {
       ],
       [
         "Events and marina transfers",
-        "For the Monaco Grand Prix, Monaco Yacht Show or a pickup at Port Hercule, share your venue entrance or berth and the time you need to be there. Confirm the meeting point and vehicle access before travel.",
+        "For the Monaco Grand Prix or Monaco Yacht Show, send the entrance from your event documents and your target arrival time. For a marina pickup, share the yacht name and berth if known. Confirm a meeting point your chauffeur can reach with the event organiser or yacht contact.",
       ],
     ],
 
@@ -100,7 +100,7 @@ const destinations: Record<string, Destination> = {
     ],
 
     note:
-      "Major Monaco events can involve road closures and restricted vehicle access.",
+      "For a day between Monte-Carlo and Fontvieille, flag appointments with a fixed start time and tell us if the final drop-off is at a hotel, private address or marina. For an event return, agree on a meeting point before you arrive.",
   },
 
   "/nice": {
@@ -184,7 +184,7 @@ const destinations: Record<string, Destination> = {
     description:
       "Request a private driver in Courchevel for chalet pickups, hourly chauffeur hire and local journeys. Share your itinerary for a quote.",
     intro:
-      "Arrange a private driver in Courchevel for a chalet pickup in Le Praz, dinner in Courchevel 1850 or an airport transfer to your hotel. For several stops around the resort, ask about hourly chauffeur hire.",
+      "Arrange a private driver in Courchevel for local trips during your stay, from a chalet pickup in Le Praz to dinner in Courchevel 1850. Ask about hourly hire if you need several stops across the resort.",
     bookingDetails:
       "For a quote, share your village, hotel or chalet name and pickup time. Include any stops, your preferred return time, and how many suitcases, skis or snowboards you’re bringing.",
 
@@ -195,7 +195,7 @@ const destinations: Record<string, Destination> = {
       ],
       [
         "Hourly chauffeur hire in Courchevel",
-        "For a restaurant reservation, a return to your chalet or several stops around the resort, share your itinerary and the times you need to arrive. Your chauffeur will confirm availability and discuss any waiting time with you.",
+        "For a day that starts in Moriond, includes a lunch in Courchevel 1850 and ends back at your chalet, send the addresses in order. Mark any fixed reservation times and ask how waiting or a later return would be quoted.",
       ],
       [
         "Airport transfers to and from Courchevel",
@@ -470,10 +470,7 @@ export default function DestinationPage() {
         <DestinationGallery
           name={page.name}
           description="La Croisette, the Palais des Festivals and Le Suquet. Discover the city before your next transfer."
-          photos={cannesPhotos.map((photo) => ({
-            ...photo,
-            srcSet: `${photo.src}?width=375 375w, ${photo.src}?width=768 768w, ${photo.src} ${photo.width}w`,
-          }))}
+          photos={cannesPhotos}
           note="Cannes scenery · illustrative images"
         />
       )}

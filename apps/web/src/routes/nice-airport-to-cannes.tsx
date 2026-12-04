@@ -19,10 +19,11 @@ const whatsappHref = whatsappUrl({
   text: "Hello Luxury Chauffeur, I’d like a quote for a private transfer from Nice Airport to Cannes.",
 });
 
-const description = "Request a private transfer from Nice Côte d’Azur Airport (NCE) to your hotel, villa or event in Cannes. Share flight, passenger and luggage details for a quote.";
+const description = "Request a private transfer from Nice Airport (NCE) to a Cannes hotel, villa or event. Share your terminal, flight and exact drop-off address for a quote.";
 const faq = {
   airportName: "Nice Airport",
   destination: "Cannes",
+  meetingPointAnswer: "Share your flight number and scheduled arrival time. If you already know your terminal, include Terminal 1 or Terminal 2 so your chauffeur can confirm where to meet you after baggage collection.",
   additionalQuestions: [{
     question: "How much time should I allow between landing in Nice and an event in Cannes?",
     answer: "Allow time for passport control if applicable, baggage collection and the drive into Cannes. Send your flight number, venue entrance and event start time so your chauffeur can discuss the timing before you book.",
@@ -59,6 +60,10 @@ export default function NiceAirportToCannes() {
             Request a chauffeur from Nice Côte d’Azur Airport (NCE) to your hotel
             on La Croisette, a villa in Cannes or an event at the Palais des Festivals.
           </p>
+          <p>
+            For a quote, send your flight number, passenger and bag counts
+            and the address or entrance where you need to be dropped off.
+          </p>
           <div className="destination-actions">
             <a className="destination-button" href={bookingHref}>Request a Transfer Quote ↗</a>
             <a className="destination-outline" href={whatsappHref} target="_blank" rel="noopener noreferrer">
@@ -73,11 +78,8 @@ export default function NiceAirportToCannes() {
         <div className="destination-grid-cards">
           <article>
             <h3>Meeting your chauffeur at NCE</h3>
-            <p>
-              Send your flight number and arrival time, and confirm where to meet your chauffeur in
-              the arrivals hall before you travel. Let us know if you need help with luggage.
-            </p>
-            <p>If you know whether your flight arrives at Terminal 1 or Terminal 2, include it in your request.</p>
+            <p>{faq.meetingPointAnswer}</p>
+            <p>If your group arrives on different flights, include each flight number and say whether you want one pickup or separate journeys.</p>
           </article>
           <article>
             <h3>Choosing a vehicle</h3>
