@@ -121,7 +121,7 @@ const destinations: Record<string, Destination> = {
       ],
       [
         "City and hotel journeys",
-        "Arrange transport to a hotel, residence, restaurant or business address in Nice. Share the exact location so suitable access can be discussed.",
+        "For a private driver from Nice-Ville station to a hotel in Vieux Nice, send your train number and hotel entrance. Ask where to meet on foot if the car cannot reach the door.",
       ],
       [
         "Riviera day itineraries",
@@ -162,7 +162,7 @@ const destinations: Record<string, Destination> = {
       ],
       [
         "Hourly and return services",
-        "Discuss a chauffeur for several stops, an evening itinerary or a return transfer. Confirm the schedule and waiting arrangements when enquiring.",
+        "For a villa pickup in Ramatuelle, lunch at Pampelonne and dinner by the old port in Saint-Tropez, ask your driver to quote hourly hire or separate transfers. Include the time you want to leave each stop.",
       ],
     ],
 
