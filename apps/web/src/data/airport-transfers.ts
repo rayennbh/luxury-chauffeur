@@ -68,7 +68,7 @@ export const airportTransfers: AirportTransfer[] = [
     questions: [
       {
         question: "What if I have a restaurant reservation after landing?",
-        answer: "Include your reservation time when you enquire. Allow time for baggage collection and summer road traffic when planning the journey.",
+        answer: "If you are heading straight from Nice Airport to a beach restaurant in Pampelonne, send the restaurant entrance and reservation time. Ask the venue where you can leave your bags, and allow time for baggage collection and summer traffic.",
       },
       {
         question: "Can I request a transfer back to Nice Airport?",
@@ -107,7 +107,7 @@ export const airportTransfers: AirportTransfer[] = [
       },
       {
         question: "Can I book a return journey to Geneva Airport?",
-        answer: "Include your chalet or hotel pickup address and departure flight details so the team can review the return journey and timing.",
+        answer: "For the return from Courchevel to Geneva Airport, give your driver the village, chalet pickup point and the time your airline asks you to reach the terminal. Mention any ski rental stop before agreeing on a departure time.",
       },
     ],
   },
