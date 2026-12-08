@@ -27,7 +27,7 @@ export const airportTransfers: AirportTransfer[] = [
   {
     slug: "nice-airport-to-monaco",
     title: "Nice Airport to Monaco Private Transfer",
-    description: "Request a private transfer from Nice Airport to Monaco. Plan a hotel drop-off in Monte-Carlo or a pickup for a return flight with Luxury Chauffeur.",
+    description: "Travel from Nice Airport to a Monte-Carlo hotel or a yacht at Port Hercule. Arrange the terminal meeting point, marina drop-off and return flight pickup.",
     ...niceAirport,
     pickupPath: "/nice",
     destination: "Monaco",
@@ -53,7 +53,7 @@ export const airportTransfers: AirportTransfer[] = [
   {
     slug: "nice-airport-to-saint-tropez",
     title: "Nice Airport to Saint-Tropez Private Transfer",
-    description: "Request a private chauffeur from Nice Airport to Saint-Tropez, Ramatuelle or Pampelonne. Share your flight and drop-off details for a quote.",
+    description: "Plan your transfer from Nice Airport to a Saint-Tropez villa or a Pampelonne beach restaurant. Coordinate your arrival with check-in or a lunch reservation.",
     ...niceAirport,
     pickupPath: "/nice",
     destination: "Saint-Tropez",
@@ -79,7 +79,7 @@ export const airportTransfers: AirportTransfer[] = [
   {
     slug: "geneva-airport-to-courchevel",
     title: "Geneva Airport to Courchevel Private Transfer",
-    description: "Request a private transfer from Geneva Airport to your Courchevel hotel or chalet. Share your flight, village and ski luggage details for a quote.",
+    description: "Arrange a private transfer from Geneva Airport to your Courchevel chalet. Confirm the airport meeting point, ski bag space and drop-off in your resort village.",
     pickup: "Geneva Airport (GVA)",
     airportName: "Geneva Airport",
     destination: "Courchevel",
@@ -114,7 +114,7 @@ export const airportTransfers: AirportTransfer[] = [
   {
     slug: "lyon-airport-to-courchevel",
     title: "Lyon Airport to Courchevel Private Transfer",
-    description: "Request a private chauffeur from Lyon Saint-Exupéry Airport (LYS) to your hotel or chalet in Courchevel. Share your flight details and ski luggage for a quote.",
+    description: "Plan a private transfer from Lyon Saint-Exupéry Airport to Courchevel. Tell your driver where you are staying, how many skis you have and when you fly back.",
     pickup: "Lyon Saint-Exupéry Airport (LYS)",
     airportName: "Lyon Airport",
     destination: "Courchevel",

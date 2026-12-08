@@ -19,7 +19,7 @@ const whatsappHref = whatsappUrl({
   text: "Hello Luxury Chauffeur, I’d like a quote for a private transfer from Nice Airport to Cannes.",
 });
 
-const description = "Request a private transfer from Nice Airport (NCE) to a Cannes hotel, villa or event. Share your terminal, flight and exact drop-off address for a quote.";
+const description = "Arrange a private transfer from Nice Airport to La Croisette, the Palais des Festivals or the Vieux-Port in Cannes. Agree on your terminal pickup and return trip.";
 const faq = {
   airportName: "Nice Airport",
   destination: "Cannes",

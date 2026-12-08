@@ -5,20 +5,20 @@ import { publicPages } from "@/data/public-pages";
 // Each listed page gained new or materially updated content or structured data
 // in this release. Update the corresponding date when a page changes again.
 const lastModified: Record<string, string> = {
-  "/": "2026-12-01",
-  "/about": "2026-12-01",
-  "/contact": "2026-11-23",
-  "/terms": "2026-12-01",
-  "/nice": "2026-12-06",
-  "/cannes": "2026-12-04",
-  "/monaco": "2026-12-04",
-  "/saint-tropez": "2026-12-06",
-  "/courchevel": "2026-12-04",
-  "/nice-airport-to-cannes": "2026-12-06",
-  "/nice-airport-to-monaco": "2026-12-02",
-  "/nice-airport-to-saint-tropez": "2026-12-06",
-  "/geneva-airport-to-courchevel": "2026-12-06",
-  "/lyon-airport-to-courchevel": "2026-12-02",
+  "/": "2026-12-08",
+  "/about": "2026-12-08",
+  "/contact": "2026-12-08",
+  "/terms": "2026-12-08",
+  "/nice": "2026-12-08",
+  "/cannes": "2026-12-08",
+  "/monaco": "2026-12-08",
+  "/saint-tropez": "2026-12-08",
+  "/courchevel": "2026-12-08",
+  "/nice-airport-to-cannes": "2026-12-08",
+  "/nice-airport-to-monaco": "2026-12-08",
+  "/nice-airport-to-saint-tropez": "2026-12-08",
+  "/geneva-airport-to-courchevel": "2026-12-08",
+  "/lyon-airport-to-courchevel": "2026-12-08",
 };
 
 function escapeXml(value: string) {

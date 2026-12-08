@@ -7,9 +7,24 @@ import { organizationSchema } from "@/lib/business-schema";
 import { businessDescription, businessPages, destinationPages, publicPagePath } from "@/data/public-pages";
 
 const pageCopy = {
-  "/about": { heading: businessPages[0].title, description: businessDescription },
-  "/contact": { heading: businessPages[1].title, description: "Contact Luxury Chauffeur about a transfer, hourly service or an existing quote request." },
-  "/terms": { heading: businessPages[2].title, description: "How to request a chauffeur, what is confirmed separately and how your quote request is handled." },
+  "/about": {
+    heading: businessPages[0].title,
+    searchTitle: "About Luxury Chauffeur | Destinations & Chauffeur Services",
+    searchDescription: "Explore the destinations served by Luxury Chauffeur on the French Riviera and in Courchevel, and see how itineraries, vehicle availability and quotes are confirmed.",
+    description: businessDescription,
+  },
+  "/contact": {
+    heading: businessPages[1].title,
+    searchTitle: "Contact Luxury Chauffeur | Quotes & Booking Enquiries",
+    searchDescription: "Send your pickup, destination and travel date by WhatsApp or email. Contact Luxury Chauffeur about a private transfer, hourly hire or changes to an existing enquiry.",
+    description: "Contact Luxury Chauffeur about a transfer, hourly service or an existing quote request.",
+  },
+  "/terms": {
+    heading: businessPages[2].title,
+    searchTitle: "Booking Terms & Privacy | Luxury Chauffeur",
+    searchDescription: "Read how chauffeur quotes and bookings are confirmed, what to discuss about waiting or cancellations, and how contact and itinerary details are handled.",
+    description: "How to request a chauffeur, what is confirmed separately and how your quote request is handled.",
+  },
 };
 
 function getPage(pathname: string) {
@@ -25,8 +40,8 @@ export const links = () => [
 export function meta(args: SeoArgs) {
   const { path, page } = getPage(args.location.pathname);
   return seo(args, {
-    title: page.heading,
-    description: page.description,
+    title: page.searchTitle,
+    description: page.searchDescription,
     path,
     jsonLd: organizationSchema(args),
   });
@@ -65,7 +80,7 @@ function Terms() {
       <h2 id="privacy">Privacy notice for quote enquiries</h2>
       <p>Your submitted itinerary, contact details and special requests are sent through FormSubmit to deliver the enquiry by email. The website does not store those requests in its application database. The team uses your details to respond and arrange your journey.</p>
       <p>The booking form can suggest addresses using Photon, an OpenStreetMap-based geocoding service. Search terms entered in those address fields are sent to that service to return suggestions. The browser also saves your language and cookie preferences.</p>
-      <p>Contact us with privacy questions or requests about your information.</p>
+      <p><a className="destination-text-link" href="/contact">Contact us with privacy questions or requests about your information.</a></p>
     </>
   );
 }

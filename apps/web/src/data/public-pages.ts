@@ -18,8 +18,8 @@ export const destinationPages = serviceAreas.map(name => ({
 }));
 
 export const transferPages = [
-  { path: NICE_AIRPORT_TO_CANNES_PATH, title: NICE_AIRPORT_TO_CANNES_TITLE },
-  ...airportTransfers.map(({ slug, title }) => ({ path: `/${slug}`, title })),
+  { path: NICE_AIRPORT_TO_CANNES_PATH, title: NICE_AIRPORT_TO_CANNES_TITLE, destinationPath: "/cannes" },
+  ...airportTransfers.map(({ slug, title, destinationPath }) => ({ path: `/${slug}`, title, destinationPath })),
 ];
 
 export const publicPages = [
