@@ -31,9 +31,9 @@ type Destination = {
 const destinations: Record<string, Destination> = {
   "/cannes": {
     name: "Cannes",
-    title: "Private Chauffeur in Cannes | Luxury Chauffeur",
+    title: "Private Chauffeur in Cannes for Congresses & Hourly Hire",
     description:
-      "Request a private chauffeur in Cannes for hourly hire, hotel pickups on La Croisette and transport to events at the Palais des Festivals.",
+      "Arrange hotel pickups on La Croisette, rides to the Palais des Festivals or a driver for several stops in Cannes. Discuss your itinerary and fare with the chauffeur.",
     intro:
       "Request a private chauffeur in Cannes for hotel pickups on La Croisette, meetings at the Palais des Festivals or an evening with several stops. For hourly hire, send the addresses in order and the time you need to arrive at each stop.",
 
@@ -68,9 +68,9 @@ const destinations: Record<string, Destination> = {
 
   "/monaco": {
     name: "Monaco & Monte-Carlo",
-    title: "Private Chauffeur in Monaco & Monte-Carlo | Luxury Chauffeur",
+    title: "Private Chauffeur in Monaco & Monte-Carlo | Hourly Hire",
     description:
-      "Request a private chauffeur in Monaco and Monte-Carlo for hourly hire, hotel pickups, Port Hercule and event travel. Share your stops for a quote.",
+      "Plan hotel pickups in Monte-Carlo, meetings in Fontvieille or a ride to Port Hercule. Request a private driver for one journey or several hours in Monaco.",
     intro:
       "Arrange a private chauffeur in Monaco and Monte-Carlo for a hotel or marina pickup, a direct transfer or an event. Share your stops and preferred timings for hourly or full-day chauffeur hire.",
 
@@ -105,9 +105,9 @@ const destinations: Record<string, Destination> = {
 
   "/nice": {
     name: "Nice",
-    title: "Private Chauffeur Nice & Airport Transfers | Luxury Chauffeur",
+    title: "Private Chauffeur in Nice | Airport, Station & Hotel Pickups",
     description:
-      "Request a private chauffeur in Nice for luxury Nice Airport transfers, hotel pickups and private journeys across the French Riviera.",
+      "Arrange a driver from Nice Airport or Nice-Ville station to your hotel, or plan an hourly itinerary along the French Riviera. Share your stops for a quote.",
     intro:
       "Arriving at Nice Côte d’Azur Airport? Request a luxury airport transfer to your hotel in Nice or onward to Cannes, Monaco or Saint-Tropez. Include your flight number, passenger count and luggage details.",
 
@@ -142,9 +142,9 @@ const destinations: Record<string, Destination> = {
 
   "/saint-tropez": {
     name: "Saint-Tropez",
-    title: "Private Chauffeur Saint-Tropez | Luxury Chauffeur",
+    title: "Private Chauffeur in Saint-Tropez, Ramatuelle & Pampelonne",
     description:
-      "Request private chauffeur transport to Saint-Tropez, Ramatuelle and Pampelonne. Arrange airport transfers, return journeys and hourly chauffeur hire.",
+      "Plan a villa pickup in Ramatuelle, lunch at Pampelonne or an evening in Saint-Tropez. Discuss hourly hire, waiting time or a separate return with your driver.",
     intro:
       "Plan your arrival in Saint-Tropez and private journeys to villas, hotels, restaurants and the surrounding coast.",
 
@@ -180,9 +180,9 @@ const destinations: Record<string, Destination> = {
   "/courchevel": {
     name: "Courchevel",
     heroLead: "Private chauffeur in",
-    title: "Private Chauffeur in Courchevel | Luxury Chauffeur",
+    title: "Private Driver in Courchevel | Chalets, Villages & Hourly Hire",
     description:
-      "Request a private driver in Courchevel for chalet pickups, hourly chauffeur hire and local journeys. Share your itinerary for a quote.",
+      "Arrange a private chauffeur between Le Praz, Moriond and Courchevel 1850. Plan a chalet pickup, a dinner return or several stops with an hourly driver.",
     intro:
       "Arrange a private driver in Courchevel for local trips during your stay, from a chalet pickup in Le Praz to dinner in Courchevel 1850. Ask about hourly hire if you need several stops across the resort.",
     bookingDetails:

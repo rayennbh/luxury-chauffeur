@@ -1371,3 +1371,6 @@ input::placeholder, textarea::placeholder { color: #7c8789; }
     margin-top: 0;
   }
 }
+
+.footer-trail { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0 0 1.25rem; padding: 0; }
+.footer-trail a { color: inherit; text-decoration: underline; }

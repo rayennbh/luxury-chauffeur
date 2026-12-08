@@ -39,7 +39,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
     {
       title: "Luxury Chauffeur on the French Riviera & in the Alps",
       description:
-        "Luxury chauffeur transfers in Nice, Monaco, Cannes, Saint-Tropez and Courchevel. Premium Mercedes fleet, airport transfers and private chauffeur service. Request a quote.",
+        "Plan airport transfers and hourly chauffeur hire on the French Riviera or in Courchevel. Choose a destination and discuss your itinerary and fare with your driver.",
       jsonLd: [
         organizationSchema(args),
         {

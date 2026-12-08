@@ -1,13 +1,44 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { destinationPages } from "@/data/public-pages";
+import { useLocation } from "react-router";
+import { businessPages, destinationPages, publicPagePath, transferPages } from "@/data/public-pages";
 import { LuxrideBrand } from "@/components/site-header";
 import { openCookiePreferences } from "@/lib/cookie-consent";
 import { whatsappUrl } from "@/lib/contact-links";
 import { WHATSAPP_NUMBER, WHATSAPP_DEFAULT_MESSAGE } from "@/constants/site";
 
+function PageTrail() {
+  const path = publicPagePath(useLocation().pathname);
+  const transfer = transferPages.find(page => page.path === path);
+  const destination = destinationPages.find(page => page.path === (transfer?.destinationPath ?? path));
+  const business = businessPages.find(page => page.path === path);
+  if (!transfer && !destination && !business) return null;
+
+  const items = [{ path: "/", title: "Home" }];
+  if (destination) items.push({ path: destination.path, title: destination.name });
+  if (transfer) items.push(transfer);
+  if (business) items.push(business);
+
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="footer-trail" itemScope itemType="https://schema.org/BreadcrumbList">
+        {items.map(({ path: href, title }, index) => (
+          <li key={href} itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+            {index > 0 && <span aria-hidden="true"> / </span>}
+            {index === items.length - 1
+              ? <span aria-current="page" itemProp="name">{title}</span>
+              : <a href={href} itemProp="item"><span itemProp="name">{title}</span></a>}
+            <meta itemProp="position" content={String(index + 1)} />
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <PageTrail />
       <div className="footer-main">
         <LuxrideBrand />
         <p>Your Riviera journey starts with a conversation.</p>
