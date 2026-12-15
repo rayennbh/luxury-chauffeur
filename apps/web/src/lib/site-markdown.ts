@@ -1,4 +1,5 @@
-import { CONTACT_EMAIL } from "@/constants/site";
+import { telHref, whatsappUrl } from "@/lib/contact-links";
+import { CONTACT_EMAIL, GOOGLE_MAPS_URL, PHONE_NUMBER, WHATSAPP_NUMBER } from "@/constants/site";
 import { businessDescription, businessName, businessPages, destinationPages, transferPages } from "@/data/public-pages";
 import { vehicles } from "@/data/vehicles";
 
@@ -14,6 +15,9 @@ Requests are subject to availability. The final fare, vehicle and pickup details
 
 - [Request a quote](${origin}/#booking)
 - [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})
+- [Call ${PHONE_NUMBER}](${telHref(PHONE_NUMBER)})
+- [WhatsApp](${whatsappUrl({ phone: WHATSAPP_NUMBER })})
+- [Google Maps](${GOOGLE_MAPS_URL})
 
 ## Destinations
 

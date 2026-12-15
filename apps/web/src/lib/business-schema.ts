@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "@/constants/site";
+import { CONTACT_EMAIL, PHONE_NUMBER } from "@/constants/site";
 import { businessDescription, businessName, serviceAreas } from "@/data/public-pages";
 import { absoluteUrl, siteOriginFrom, type SeoArgs } from "@/lib/seo";
 
@@ -18,9 +18,11 @@ export function organizationSchema(args: SeoArgs) {
     url: absoluteUrl(origin, "/"),
     description: businessDescription,
     email: CONTACT_EMAIL,
+    telephone: PHONE_NUMBER,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "reservations",
+      telephone: PHONE_NUMBER,
       email: CONTACT_EMAIL,
       url: absoluteUrl(origin, "/contact"),
     },

@@ -1,7 +1,7 @@
 import destinationStyles from "@/destination.css?url";
 import { useLocation } from "react-router";
-import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DEFAULT_MESSAGE } from "@/constants/site";
-import { whatsappUrl } from "@/lib/contact-links";
+import { PHONE_NUMBER, CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DEFAULT_MESSAGE } from "@/constants/site";
+import { telHref, whatsappUrl } from "@/lib/contact-links";
 import { seo, type SeoArgs } from "@/lib/seo";
 import { organizationSchema } from "@/lib/business-schema";
 import { businessDescription, businessPages, destinationPages, publicPagePath } from "@/data/public-pages";
@@ -66,7 +66,16 @@ function Contact() {
     <>
       <h2>Transfers and existing enquiries</h2>
       <p>For a quote, include your pickup and drop-off locations, date, time, passenger count and luggage. If you already have a quote, reply to the original email with any changes.</p>
-      <a className="destination-text-link" href={whatsappUrl({ phone: WHATSAPP_NUMBER, text: WHATSAPP_DEFAULT_MESSAGE })}>Contact us on WhatsApp</a>
+      <p>
+        <a className="destination-text-link" href={telHref(PHONE_NUMBER)}>
+          <span>Call us</span> <bdi dir="ltr">{PHONE_NUMBER}</bdi>
+        </a>
+      </p>
+      <p>
+        <a className="destination-text-link" href={whatsappUrl({ phone: WHATSAPP_NUMBER, text: WHATSAPP_DEFAULT_MESSAGE })}>
+          WhatsApp <bdi dir="ltr">{WHATSAPP_NUMBER}</bdi>
+        </a>
+      </p>
     </>
   );
 }

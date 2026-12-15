@@ -1,6 +1,7 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { useLocation } from "react-router";
 import { businessPages, destinationPages, publicPagePath, transferPages } from "@/data/public-pages";
+import { BusinessLinks } from "@/components/business-links";
 import { LuxrideBrand } from "@/components/site-header";
 import { openCookiePreferences } from "@/lib/cookie-consent";
 import { whatsappUrl } from "@/lib/contact-links";
@@ -64,6 +65,7 @@ export function SiteFooter() {
           <a key={path} href={path}>{name}</a>
         ))}
       </nav>
+      <BusinessLinks />
       <div className="footer-bottom">
         <span>© 2026 Luxury Chauffeur · FRENCH RIVIERA</span>
         <nav aria-label="Footer links">
