@@ -1,4 +1,5 @@
-import { CONTACT_EMAIL } from "@/constants/site";
+import { whatsappUrl } from "@/lib/contact-links";
+import { CONTACT_EMAIL, GOOGLE_MAPS_URL, PHONE_NUMBER, WHATSAPP_NUMBER } from "@/constants/site";
 import { businessDescription, businessName, businessPages, destinationPages, serviceAreas, transferPages } from "@/data/public-pages";
 
 export const publicTool = {
@@ -19,6 +20,9 @@ export function getChauffeurServiceInfo(origin: string) {
         business: businessName,
         description: businessDescription,
         email: CONTACT_EMAIL,
+        telephone: PHONE_NUMBER,
+        whatsapp: whatsappUrl({ phone: WHATSAPP_NUMBER }),
+        googleMaps: GOOGLE_MAPS_URL,
         serviceAreas,
         destinations: withUrls(destinationPages),
         transfers: withUrls(transferPages),

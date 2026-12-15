@@ -1374,3 +1374,24 @@ input::placeholder, textarea::placeholder { color: #7c8789; }
 
 .footer-trail { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0 0 1.25rem; padding: 0; }
 .footer-trail a { color: inherit; text-decoration: underline; }
+
+.business-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+  font-size: 14px;
+}
+.business-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.business-links a:hover, .business-links a:focus-visible { color: white; }
+.luxury-home .business-links { margin: .75rem 0 0; }
