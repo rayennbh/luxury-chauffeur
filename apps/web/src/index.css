@@ -1135,6 +1135,19 @@ input::placeholder, textarea::placeholder { color: #7c8789; }
 }
 /* Destination links on the home page */
 
+.luxury-home .cta p {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.luxury-home .cta .itinerary-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #ffa9ce;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .luxury-home .destination-grid a {
   border: 1px solid #ebdde4;
   border-radius: 16px;
