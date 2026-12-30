@@ -2,7 +2,7 @@ import destinationStyles from "@/destination.css?url";
 import { destinationPlacePhotos } from "@/data/destination-place-photos";
 import { useLocation } from "react-router";
 import { seo, type SeoArgs } from "@/lib/seo";
-import { organizationSchema, serviceSchema } from "@/lib/business-schema";
+import { faqSchema, organizationSchema, serviceSchema } from "@/lib/business-schema";
 import { whatsappUrl, mailtoHref } from "@/lib/contact-links";
 import { WHATSAPP_NUMBER, CONTACT_EMAIL } from "@/constants/site";
 import {
@@ -26,6 +26,7 @@ type Destination = {
   note: string;
   quoteIntro?: string;
   bookingDetails?: string;
+  questions?: { question: string; answer: string }[];
 };
 
 const destinations: Record<string, Destination> = {
@@ -142,11 +143,12 @@ const destinations: Record<string, Destination> = {
 
   "/saint-tropez": {
     name: "Saint-Tropez",
-    title: "Private Chauffeur in Saint-Tropez, Ramatuelle & Pampelonne",
+    heroLead: "Private chauffeur in",
+    title: "Private Driver in Saint-Tropez | Ramatuelle & Pampelonne",
     description:
-      "Plan a villa pickup in Ramatuelle, lunch at Pampelonne or an evening in Saint-Tropez. Discuss hourly hire, waiting time or a separate return with your driver.",
+      "Private chauffeur in Saint-Tropez for villa pickups in Ramatuelle, beach clubs at Pampelonne or dinner by the port. Ask about hourly hire or a return ride.",
     intro:
-      "Plan your arrival in Saint-Tropez and private journeys to villas, hotels, restaurants and the surrounding coast.",
+      "Arrange a private driver in Saint-Tropez for a trip from your villa to Pampelonne, an evening by the old port or several stops in one day.",
 
     bookingDetails:
       "For dinner after a day at Pampelonne, include the beach entrance, your restaurant reservation time and the address where you want to end the evening.",
@@ -158,12 +160,23 @@ const destinations: Record<string, Destination> = {
       ],
       [
         "Ramatuelle and Pampelonne",
-        "Arrange transport for a restaurant booking, beach visit or private address. Pickup times and access are agreed before your journey.",
+        "For a villa in Ramatuelle, send the location of the gate. For a beach club at Pampelonne, share the club name and the entrance shown on your reservation.",
       ],
       [
         "Hourly and return services",
         "For a villa pickup in Ramatuelle, lunch at Pampelonne and dinner by the old port in Saint-Tropez, ask your driver to quote hourly hire or separate transfers. Include the time you want to leave each stop.",
       ],
+    ],
+
+    questions: [
+      {
+        question: "Where can I meet my driver after dinner in Saint-Tropez?",
+        answer: "Ask the restaurant which nearby street your driver can reach by car. Agree on a meeting point before dinner and tell your driver if you need a second drop-off on the way back.",
+      },
+      {
+        question: "Can I book two trips instead of keeping a driver for the day?",
+        answer: "Yes. For lunch at Pampelonne and a return to your villa later, give your driver both pickup times. If the return time is flexible, ask how the fare would change with hourly hire.",
+      },
     ],
 
     routes: [
@@ -303,6 +316,7 @@ export function meta(args: SeoArgs) {
     jsonLd: [
       organizationSchema(args),
       serviceSchema(args, `Private chauffeur in ${page.name}`, page.description, [page.name], path),
+      ...(page.questions?.length ? [faqSchema(page.questions)] : []),
     ],
   });
 }
@@ -537,6 +551,13 @@ export default function DestinationPage() {
           </ul>
 
           <p>{page.note}</p>
+
+          {page.questions?.map(({ question, answer }) => (
+            <details className="destination-faq" key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
 
           {pathname === "/courchevel" && (
             <div>
